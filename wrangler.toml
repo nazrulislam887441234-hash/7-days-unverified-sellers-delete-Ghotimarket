@@ -1,0 +1,6 @@
+name = "cleanup-unverified-users"
+main = "src/index.js"
+compatibility_date = "2026-12-12"
+
+[triggers]
+crons = ["0 0 * * *"] # প্রতিদিন রাত ১২টায় চলবো
