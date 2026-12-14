@@ -1,6 +1,6 @@
-name = "cleanup-unverified-users"
+name = "7-days-unverified-sellers-delete-ghotimarket"
 main = "src/index.js"
-compatibility_date = "2026-12-12"
+compatibility_date = "2026-01-01"
 
 [triggers]
-crons = ["0 0 * * *"] # প্রতিদিন রাত ১২টায় চলবো
+crons = ["0 0 * * *"]
