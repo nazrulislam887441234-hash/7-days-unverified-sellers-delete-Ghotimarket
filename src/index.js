@@ -11,9 +11,10 @@ async function getAccessToken(env) {
   const enc = (obj) => btoa(JSON.stringify(obj)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unsigned = `${enc(header)}.${enc(claim)}`;
   const keyData = env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n');
+  const keyDer = pemToDer(keyData);
   const cryptoKey = await crypto.subtle.importKey(
     "pkcs8",
-    str2ab(pemToDer(keyData)),
+    keyDer,
     { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
     false,
     ["sign"]
